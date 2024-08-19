@@ -2,9 +2,16 @@
 // console.log(message);
 import * as echarts from 'echarts';
 
-type EChartsOption = echarts.EChartsOption;
+import * as netVolChart from './NetVolumeLineChart';
+import * as fillCutVolChart from './FillAndCutVolumeStackChar'
+import * as fillCutVolChart2 from './FillAndCutVolumeStackChart2'
+import * as fillCutVolChart3 from './FillAndCutVolumeStackChart3'
 
-const chartDom = document.getElementById('main')!;
+import * as graphCurrentStatus from './GraphCurrentStatus'
+
+/* type EChartsOption = echarts.EChartsOption;
+
+const chartDom = document.getElementById('main2')!;
 const myChart = echarts.init(chartDom);
 
 const option = {
@@ -121,6 +128,14 @@ const option = {
     }
   ]
 } as EChartsOption;
-
+ */
 // option && myChart.setOption(option);
-export {option, myChart} 
+export {
+  // option, 
+  // myChart, 
+  netVolChart, 
+  fillCutVolChart, 
+  fillCutVolChart2,
+  fillCutVolChart3,
+  graphCurrentStatus
+} 

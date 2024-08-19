@@ -1,14 +1,55 @@
 <html>
-  <head>
-    <title>Apache Echart Sample</title>
-    <!-- <link rel="stylesheet" href="main.css"> -->
-  </head>
-  <body>
-    <div id="main" style="width: 1280px; height: 960px;">
+
+<head>
+  <title>Apache Echart Sample</title>
+  <!-- <link rel="stylesheet" href="main.css"> -->
+</head>
+
+<body>
+  <div id="main-container">
+    <header>総体積折れ線グラフ</header>
+    <div id="main" style="width: 960px; height: 540px;">
     </div>
-    <script type="module">
-      import * as foo from './dist/index.js';
-      foo.option && foo.myChart.setOption(foo.option);
-    </script>
-  </body>
+  </div>
+  <div id="main2-container">
+    <header>切土・盛土</header>
+    <div id="main2" style="width: 960px; height: 540px;">
+    </div>
+  </div>
+  <div id="main3-container">
+    <header>切土・盛土(段階モデル比較)</header>
+    <div id="main3" style="width: 960px; height: 540px;">
+    </div>
+  </div>
+  <div id="main4-container">
+    <header>表示期間１ヶ月</header>
+    <div id="main4" style="width: 1310px; height: 597px;">
+    </div>
+  </div>
+  <div id="main5-container">
+    <header>表示期間１ヶ月(縮小)</header>
+    <div id="main5" style="width: 337px; height: 154px;">
+    </div>
+  </div>
+  <script type="module">
+    // import * as echarts from 'echarts';
+    import * as foo from './dist/index.js';
+    foo.netVolChart.netVolChartOption &&
+    foo.netVolChart.netVolChart.setOption(foo.netVolChart.netVolChartOption);
+    // foo.option &&
+    //   foo.myChart.setOption(foo.option);
+    foo.fillCutVolChart.fillCutVolChartOption &&
+    foo.fillCutVolChart.fillCutVolChart.setOption(foo.fillCutVolChart.fillCutVolChartOption);
+
+    foo.fillCutVolChart2.fillCutVolChartOption2 &&
+    foo.fillCutVolChart2.fillCutVolChart2.setOption(foo.fillCutVolChart2.fillCutVolChartOption2);
+
+    foo.fillCutVolChart3.fillCutVolChartOption3 &&
+    foo.fillCutVolChart3.fillCutVolChart3.setOption(foo.fillCutVolChart3.fillCutVolChartOption3);
+
+    foo.fillCutVolChart3.fillCutVolChartOption3 &&
+    foo.fillCutVolChart3.fillCutVolChart4.setOption(foo.fillCutVolChart3.fillCutVolChartOption3);
+  </script>
+</body>
+
 </html>
