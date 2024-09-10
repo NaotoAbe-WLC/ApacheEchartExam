@@ -91,7 +91,7 @@ const dataCut = [
   ["2024-07-19", -50],
   ["2024-07-20", -50],
 ]
-const dataCutValues = dataCut.map((item) => item[1])
+const dataCutValues = dataCut.map((item) => -1 * (item[1] as number)) // 切土の数値も正として扱うため正負を反転する。
 
 const dataActual = [
   ["2024-07-02", 10],
@@ -148,7 +148,7 @@ const dataActualCut = [
   ["2024-07-14", -40],
   ["2024-07-15", -43],
 ]
-const dataActualCutValues: Number[] = dataActualCut.map((item) => item[1] as number)
+const dataActualCutValues: Number[] = dataActualCut.map((item) => -1 * (item[1] as number))
 
 const dataPrediction = [
   ["2024-07-02", 0],
@@ -220,7 +220,7 @@ const dataPredictionCut = [
   ["2024-07-19", -49],
   ["2024-07-20", -50],
 ]
-const dataPredictedCutValues = dataPredictionCut.map((item) => item[1] as number)
+const dataPredictedCutValues = dataPredictionCut.map((item) => -1 * (item[1] as number))
 
 const dataIndex = dataNet.map((item) => item[0])
 
@@ -242,17 +242,17 @@ const fillChartSeries = [
       color: '#9BF6FF'
     },
     name: fillChartSeriesNames[0],
-    markLine: {
-      data: [
-        {
-          yAxis: 150,
-          name: "計画数量",
-        },
-      ],
-      lineStyle: {
-        color: '#9BF6FF'
-      }
-    }
+    // markLine: {
+    //   data: [
+    //     {
+    //       yAxis: 150,
+    //       name: "計画数量",
+    //     },
+    //   ],
+    //   lineStyle: {
+    //     color: '#9BF6FF'
+    //   }
+    // }
   },
   { // 推定(盛土)
     type: 'line',
@@ -389,7 +389,11 @@ const netChartSeries = [
     symbolSize: 8,
     data: dataNetValues,
     lineStyle: {
-      color: 'lightgreen'
+      // color: 'lightgreen'
+      color: 'magenta'
+    },
+    itemStyle: {
+      color: 'magenta'
     },
     name: netChartSeriesNames[0],
     markLine: {
@@ -400,8 +404,9 @@ const netChartSeries = [
         },
       ],
       lineStyle: {
-        color: 'lightgreen'
-      }
+        // color: 'lightgreen'
+        color: 'magenta'
+      },
     }
   },
   { // 推定(盛土―切土)
@@ -410,8 +415,12 @@ const netChartSeries = [
     symbolSize: 8,
     data: dataActualValues.concat(dataPredictedValues.filter((value) => value !== 0)),
     lineStyle: {
-      color: 'green',
+      // color: 'green',
+      color: 'red',
       type: 'dashed'
+    },
+    itemStyle: {
+      color: 'red'
     },
     name: netChartSeriesNames[2]
   },
@@ -421,7 +430,11 @@ const netChartSeries = [
     symbolSize: 8,
     data: dataActualValues,
     lineStyle: {
-      color: 'green'
+      // color: 'green'
+      color: 'red',
+    },
+    itemStyle: {
+      color: 'red'
     },
     name: netChartSeriesNames[1]
   }
@@ -454,6 +467,86 @@ const netChartOption = {
 } as EChartsOption;
 
 // ④進捗管理グラフ(盛土、切土、盛土―切土)
+const fillChartBarSeries = [
+  {
+    name: '実績(盛土)',
+    type: 'bar',
+    stack: 'fill_actual',
+    data: dataActualFillValuesForLine,
+    color: 'blue'
+  }, 
+  {
+    name: '推定(盛土)',
+    type: 'bar',
+    stack: 'fill_actual',
+    data: dataPredictedFillValuesForLine,
+    itemStyle: {
+      borderType: 'solid',
+      borderWidth: 2,
+      borderColor: '#fff'
+    },
+    color: 'blue'
+  },
+  {
+    name: '計画(盛土)',
+    type: 'bar',
+    stack: 'fill_plan',
+    data: dataFillValuesForLine,
+    color: '#9BF6FF',
+    // markLine: {
+    //   data: [
+    //     {
+    //       yAxis: 150,
+    //       name: "計画数量",
+    //     },
+    //   ],
+    //   lineStyle: {
+    //     color: '#9BF6FF'
+    //   }
+    // }
+  },
+]
+
+const cutChartBarSeries = [
+  {
+    name: '実績(切土)',
+    type: 'bar',
+    stack: 'cut_actual',
+    data: dataActualCutValues,
+    color: 'orange'
+  },
+  {
+    name: '推定(切土)',
+    type: 'bar',
+    stack: 'cut_actual',
+    data: dataPredictedCutValues,
+    itemStyle: {
+      borderType: 'sold',
+      borderWidth: 2,
+      borderColor: '#fff'
+    },
+    color: 'orange'
+  }, 
+  {
+    name: '計画(切土)',
+    type: 'bar',
+    stack: 'cut_plan',
+    data: dataCutValues,
+    color: '#FFD6A5',
+    markLine: {
+      data: [
+        {
+          yAxis: -50,
+          name: "計画数量",
+        },
+      ],
+      lineStyle: {
+        color: '#FFD6A5'
+      }
+    }
+  },
+]
+
 const wholeValChartOption = {
   legend: {
     orient: 'horizontal',
@@ -478,7 +571,7 @@ const wholeValChartOption = {
       type: 'value'
     }
   ],
-  series: [fillChartSeries, cutChartSeries, netChartSeries].flat()
+  series: [fillChartBarSeries, cutChartBarSeries, netChartSeries].flat()
 } as EChartsOption;
 
 const stackBarChartOption = {
