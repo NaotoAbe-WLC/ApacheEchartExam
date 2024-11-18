@@ -1,0 +1,45 @@
+<html>
+
+<head>
+  <title>Apache Echart Sample(Current Status Large)</title>
+  <!-- <link rel="stylesheet" href="main.css"> -->
+</head>
+
+<body>
+  <div id="main4-container">
+    <header>①進捗管理グラフ</header>
+    <div id="main4" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main3-container">
+    <header>②目標（A-B）進捗グラフ</header>
+    <div id="main3" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main-container">
+    <header>③盛土（A）進捗グラフ</header>
+    <div id="main" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main2-container">
+    <header>④切土（B）進捗グラフ</header>
+    <div id="main2" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main5-container">
+    <!-- <header>積み上げ棒グラフ(盛土、切土、盛土―切土)</header> -->
+    <div id="main5" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <script type="module">
+    import { graphCurrentStatus } from './dist/index.js'
+
+    graphCurrentStatus.fillChart.setOption(graphCurrentStatus.fillChartOption)
+    graphCurrentStatus.cutChart.setOption(graphCurrentStatus.cutChartOption)
+    graphCurrentStatus.netChart.setOption(graphCurrentStatus.netChartOption)
+    graphCurrentStatus.wholeValChart.setOption(graphCurrentStatus.wholeValChartOption)
+    // graphCurrentStatus.stackBarChart.setOption(graphCurrentStatus.stackBarChartOption)
+
+  </script>
+</body>
+</html>

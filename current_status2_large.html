@@ -1,0 +1,69 @@
+<html>
+
+<head>
+  <title>Apache Echart Sample(Current Status2)</title>
+  <!-- <link rel="stylesheet" href="main.css"> -->
+</head>
+
+<body>
+  <div id="main1-container">
+    <header>①進捗管理グラフ</header>
+    <div id="main1" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main5-container"></div>
+    <header>①'進捗管理グラフ(開始直後)</header>
+    <div id="main5" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main2-container">
+    <header>②目標（A-B）進捗グラフ</header>
+    <div id="main2" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main6-container"></div>
+    <header>②'目標（A-B）進捗グラフ(開始直後)</header>
+    <div id="main6" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main3-container">
+    <header>③盛土（A）進捗グラフ</header>
+    <div id="main3" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main7-container"></div>
+    <header>③'盛土（A）進捗グラフ(開始直後)</header>
+    <div id="main7" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main4-container">
+    <header>④切土（B）進捗グラフ</header>
+    <div id="main4" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main8-container"></div>
+    <header>④'切土（B）進捗グラフ(開始直後)</header>
+    <div id="main8" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <div id="main9-container"></div>
+    <header>①''進捗管理グラフ</header>
+    <div id="main9" style="width: 1310px; height: 717px;">
+    </div>
+  </div>
+  <script type="module">
+    import { graphCurrentStatus2 } from './dist/index.js'
+
+    graphCurrentStatus2.fillChart.setOption(graphCurrentStatus2.fillChartOption)
+    graphCurrentStatus2.cutChart.setOption(graphCurrentStatus2.cutChartOption)
+    graphCurrentStatus2.netChart.setOption(graphCurrentStatus2.netChartOption)
+    graphCurrentStatus2.wholeValChart.setOption(graphCurrentStatus2.wholeValChartOption)
+    graphCurrentStatus2.wholeValChartEarlyStage.setOption(graphCurrentStatus2.wholeValChartOptionEarlyStage)
+    graphCurrentStatus2.netChartEarlyStage.setOption(graphCurrentStatus2.netChartOptionEarlyStage)
+    graphCurrentStatus2.fillChartEarlyStage.setOption(graphCurrentStatus2.fillChartOptionEarlyStage)
+    graphCurrentStatus2.cutChartEarlyStage.setOption(graphCurrentStatus2.cutChartOptionEarlyStage)
+    graphCurrentStatus2.wholeValChartTimeRangeVar.setOption(graphCurrentStatus2.wholeValChartOptionTimeRangeVar)
+
+  </script>
+</body>
+</html>

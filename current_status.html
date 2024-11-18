@@ -6,29 +6,29 @@
 </head>
 
 <body>
-  <div id="main-container">
-    <header>①進捗管理グラフ(盛土)</header>
-    <div id="main" style="width: 960px; height: 540px;">
-    </div>
-  </div>
-  <div id="main2-container">
-    <header>②進捗管理グラフ(切土)</header>
-    <div id="main2" style="width: 960px; height: 540px;">
+  <div id="main4-container">
+    <header>①進捗管理グラフ</header>
+    <div id="main4" style="width: 795px; height: 245px;">
     </div>
   </div>
   <div id="main3-container">
-    <header>③進捗管理グラフ(盛土―切土)</header>
-    <div id="main3" style="width: 960px; height: 540px;">
+    <header>②目標（A-B）進捗グラフ</header>
+    <div id="main3" style="width: 795px; height: 245px;">
     </div>
   </div>
-  <div id="main4-container">
-    <header>④進捗管理グラフ(盛土、切土、盛土―切土)</header>
-    <div id="main4" style="width: 960px; height: 540px;">
+  <div id="main-container">
+    <header>③盛土（A）進捗グラフ</header>
+    <div id="main" style="width: 795px; height: 245px;">
+    </div>
+  </div>
+  <div id="main2-container">
+    <header>④切土（B）進捗グラフ</header>
+    <div id="main2" style="width: 795px; height: 245px;">
     </div>
   </div>
   <div id="main5-container">
-    <header>積み上げ棒グラフ(盛土、切土、盛土―切土)</header>
-    <div id="main5" style="width: 960px; height: 540px;">
+    <!-- <header>積み上げ棒グラフ(盛土、切土、盛土―切土)</header> -->
+    <div id="main5" style="width: 795px; height: 245px;">
     </div>
   </div>
   <script type="module">
@@ -38,7 +38,7 @@
     graphCurrentStatus.cutChart.setOption(graphCurrentStatus.cutChartOption)
     graphCurrentStatus.netChart.setOption(graphCurrentStatus.netChartOption)
     graphCurrentStatus.wholeValChart.setOption(graphCurrentStatus.wholeValChartOption)
-    graphCurrentStatus.stackBarChart.setOption(graphCurrentStatus.stackBarChartOption)
+    // graphCurrentStatus.stackBarChart.setOption(graphCurrentStatus.stackBarChartOption)
 
   </script>
 </body>
